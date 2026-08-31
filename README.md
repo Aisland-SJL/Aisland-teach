@@ -10,8 +10,8 @@
 
 Three principles drive everything:
 
-1. **"I get it" is not evidence.** Fluency feels like mastery. So Aisland-teach makes you **restate the idea with no notes**, then scores it on four axes — accuracy, structure, terminology, transfer — and only moves on once you can actually apply it in a new context. Getting one multiple-choice question right does **not** count as learned.
-2. **A reusable seven-step loop.** Teaching isn't improv — it's one repeatable loop: *size → establish → dependencies → sources → teach → restate & score → close*. Every lesson follows it, from a one-line question to a long-term goal.
+1. **A reusable seven-step loop.** Teaching isn't improv — it's one repeatable loop: *size → establish → dependencies → sources → teach → restate & score → close*. Every lesson follows it, from a one-line question to a long-term goal.
+2. **"I get it" is not evidence.** Fluency feels like mastery. So Aisland-teach makes you **restate the idea with no notes**, then scores it on four axes — accuracy, structure, terminology, transfer — and only moves on once you can actually apply it in a new context. Getting one multiple-choice question right does **not** count as learned.
 3. **Verify before producing.** Most "teach me X" requests are one-off questions — answering one shouldn't require building a file workspace or an HTML course. So Aisland-teach teaches **in-conversation by default**, and only creates files / an HTML course after you explicitly agree.
 
 ## 🧭 How it works
