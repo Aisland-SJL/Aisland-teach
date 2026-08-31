@@ -1,40 +1,59 @@
 # Aisland-teach
 
-> 科学、低门槛地教授概念或技能，并通过**练习、复述和反馈验证理解**的个性化教学 skill。
-> 以「学习是否真正发生」为目标，而不是把课讲完。
+<p align="center"><b>English</b> · <a href="README.zh.md">简体中文</a></p>
 
-## 这是什么
+**A teaching skill for AI coding agents** — it teaches a concept or skill from the learner's actual level, then *verifies* the learning by making them restate it in their own words. The goal is that learning actually happens, not that a lesson gets finished.
 
-`Aisland-teach` 是一个面向 AI coding agent 的**教学 skill**：默认直接在对话中教学，只有用户**明确同意**后才制作可复习的 HTML Course；不自动建文件/课程/网页。
+> Based on [Matt Pocock's `teach` skill](https://github.com/mattpocock/skills) (MIT). Matt built the learning-science skeleton; Aisland-teach rebuilds the process, assessment and default behavior on top of it.
 
-## 设计要点
+## ✨ Core idea
 
-- **先验证，不急着造作品**：默认在对话里教，不为一句问题去建文件 / HTML 课程。
-- **把「学会了」变成可核对的事实**：要求无笔记复述，按 准确性 / 结构 / 术语 / 迁移 四维评分；答对一次选择题不算掌握。
-- **难度对准最近发展区**：L1–L4 深度分层 + 证据层级，防止「碰巧答对＝学会」和「什么人都从零教」。
+Two principles drive everything:
 
-## 来源与授权
+1. **Verify before producing.** Most "teach me X" requests are one-off questions — answering one shouldn't require building a file workspace or an HTML course. So Aisland-teach teaches **in-conversation by default**, and only creates files / an HTML course after you explicitly agree.
+2. **"I get it" is not evidence.** Fluency feels like mastery. So Aisland-teach makes you **restate the idea with no notes**, then scores it on four axes — accuracy, structure, terminology, transfer — and only moves on once you can actually apply it in a new context. Getting one multiple-choice question right does **not** count as learned.
 
-本技能改编自 **Matt Pocock 的 [`teach` skill](https://github.com/mattpocock/skills)**（`skills/productivity/teach`），保留其 **MIT License**：
+## 🧭 How it works
 
-| | |
-| --- | --- |
-| 原仓库 | https://github.com/mattpocock/skills |
-| 上游 skill 路径 | `skills/productivity/teach` |
-| 授权 | [MIT](./LICENSE)，Copyright (c) 2026 Matt Pocock；改编部分 (c) 2026 Aisland-SJL |
-| 本版本改编 | 教学契约、L1–L4 深度分层、复述评分量表、错误分类、状态化学习工作区、HTML Course 边界与评测——由 **Aisland** 重新设计并补充 |
+A fixed teaching loop:
 
-> 完整改编明细见 [CHANGELOG.md](./CHANGELOG.md)。
+1. **Size the request** — one-off question vs. a long-term learning goal.
+2. **Establish start & outcome** — what you already know, what you'll be able to do, what's still shaky.
+3. **Build the dependency chain** — from what you know to what you need, one cognitive step at a time (zone of proximal development).
+4. **Verify sources** — prefer primary / authoritative sources; never pass parametric memory off as a citation.
+5. **Teach** — intuition → exact mechanism → example & counter-example → active practice; surface and fix the likely misconception.
+6. **Restate & score** — retell it in your own words; scored on accuracy / structure / terminology / transfer; fix the one biggest gap, then restate again.
+7. **Close & schedule review** — a minimal summary plus spaced-review questions for day 1 / 3 / 7.
 
-## 怎么用
+Depth is calibrated with **L1–L4** (shallow → applied → deep → research) and an **evidence ladder** (saw → can recognise → can explain → can transfer → can self-correct), so a lucky guess is never mistaken for mastery and nobody is taught from zero at full depth.
 
-让会话「用 `$aisland-teach` 教我 X」即可隐式触发。它会判断教学尺度、从你的当前水平出发（最近发展区）、按 直觉→机制→例子/反例→主动练习 的顺序讲解并暴露误解，然后要你**无笔记复述**并按 准确性/结构/术语/迁移 四维评分、指出最关键的一处缺口，最后给出课后笔记与第 1/3/7 天延迟复习问题。
+## 🆚 What's different from Matt Pocock's `teach`
 
-## 目录结构
+| Dimension | Matt's original | Aisland-teach |
+| --- | --- | --- |
+| **Default mode** | Builds a file-based workspace (MISSION / RESOURCES / learning-records / `lessons/*.html` / assets) by default | Teaches **in-conversation by default**; files / HTML course only on explicit consent |
+| **Teaching flow** | Principle sections, no numbered execution order | A repeatable **7-step loop** (size → establish → dependencies → sources → teach → restate & score → close) |
+| **Assessment & depth** | No formal rubric | **Restatement rubric** (accuracy / structure / terminology / transfer, 0–4 each) + error taxonomy + L1–L4 depth + evidence ladder |
+| **Structure & language** | Flat `*-FORMAT.md` reference files, English | Reorganized `references/` (principles / lesson contract / rubric / stateful workspace / HTML course design) + `agents/openai.yaml`, Chinese-first |
+| **HTML output** | Produces HTML lessons by default (Tufte-style, cross-linked) | **Consent-gated**, non-decorative, accessibility-checked; borrows AIPath *principles* only |
+| **License** | MIT (c) 2026 Matt Pocock | MIT retained + Aisland-SJL line for the adaptation |
+
+Full detail: [CHANGELOG.md](./CHANGELOG.md).
+
+## 🚀 Usage
+
+Invoke implicitly: *"teach me X with `$aisland-teach`"*. It teaches in the conversation, then asks for a no-notes restatement and scores it.
+
+## 📁 Structure
 
 ```text
-├── SKILL.md              ← 主入口（教学流程 + 边界）
-├── references/           ← 教学原则 / 单课契约 / 评估量表 / 状态化工作区 / HTML Course 设计
-├── agents/openai.yaml    ← agent 元数据（显示名、默认提示词、隐式触发）
-└── LICENSE               ← MIT，Copyright (c) 2026 Matt Pocock
+├── SKILL.md              ← entry point (teaching loop + boundaries)
+├── references/           ← principles / lesson contract / rubric / stateful workspace / HTML course design
+├── agents/openai.yaml    ← agent metadata (display name, default prompt, implicit invocation)
+├── CHANGELOG.md          ← what changed vs. Matt's original
+└── LICENSE               ← MIT, (c) 2026 Matt Pocock + Aisland-SJL
 ```
+
+## 📄 Attribution & license
+
+Adapted from [Matt Pocock's `teach` skill](https://github.com/mattpocock/skills) (`skills/productivity/teach`), MIT License. Copyright (c) 2026 Matt Pocock; adaptation portions (c) 2026 Aisland-SJL.
